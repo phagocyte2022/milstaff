@@ -1,0 +1,27 @@
+package org.afu.staff.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "personal_weapon")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class PersonalWeapon {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "weapon_name", nullable = false)
+    private String weaponName;
+
+    @Column(name = "caliber", nullable = false)
+    private String caliber;
+
+    @Column(name = "serial_number", nullable = false, unique = true)
+    private String serialNumber;
+}

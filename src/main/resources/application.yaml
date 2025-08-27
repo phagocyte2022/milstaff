@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/militarydb
+    username: postgres
+    password: 1508
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  security:
+    user:
+      name: admin
+      password: admin
+    roles:
+      - USER
+      - MANAGER
+      - ADMIN
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
